@@ -68,7 +68,7 @@ When the configured batch quantity is reached, the system executes the batch tra
 | CV-101 | Infeed Conveyor | Receives products and transports them to the inspection station. |
 | CV-102 | Accepted Product Conveyor | Receives accepted products and accumulates the configured batch quantity. |
 | CV-103 | Reject Conveyor | Receives rejected products. |
-| CY-101 | Pneumatic Reject Cylinder | Pushes defective products from the inspection path to the reject conveyor. |
+| CY-101 | Pneumatic Reject Pivot Arm | Pushes defective products from the inspection path to the reject conveyor. |
 
 ## 3.2 Process Flow
 

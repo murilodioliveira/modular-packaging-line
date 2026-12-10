@@ -33,13 +33,10 @@
 
 | Step | Actual result | Pass/Fail |
 |---|---|---|
-| 1 | Input signal debounced, Blocked status activated while in debouce state and Rise activated after 100 ms | FAIL |
+| 1 | Input signal debounced and Rise only activated after 100 ms | PASS |
 
-**Overall result:** FAIL
+**Overall result:** PASS
 
 **Evidence:**
+- UT-PE-001_R1/Trend_Debounce.png
 - UT-PE-001_R1/Test_Logic.png
-
-**Defect ref:** DEF-001
-
-**Notes:** The Blocked status activated while in the debouce state of input. Make changes in the AOI logic. Also change the tag STS_Blocked to STS_Present, to better represent that a product is present in the sensor.

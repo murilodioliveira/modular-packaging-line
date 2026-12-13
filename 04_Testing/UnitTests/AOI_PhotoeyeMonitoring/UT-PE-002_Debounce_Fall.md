@@ -20,13 +20,13 @@
 ## Procedure
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Toggle bit Begin_Test to 1 | Fall and Blocked status will de-activate after 100 ms |
+| 1 | Toggle bit Begin_Test to 1 | Fall and ~~Blocked~~ Present status will de-activate after 100 ms |
 
 ---
 ## Run 1
 | Field | Value |
 |---|---|
-| Date / Tester |  |
+| Date / Tester | 10/12/26 / Murilo Oliveira |
 | Logix Designer / Emulate version | v32 / v32 |
 | Git commit SHA | 4ff1c9cf0b453253f255fed838474c3573ba387d |
 | AOI revision | v0.0 |
@@ -38,9 +38,28 @@
 **Overall result:** FAIL
 
 **Evidence:**
-- UT-PE-002_R1/Trend_Debounce.png
+- UT-PE-002_R1/Trend_Debounce_Fall.png
 - UT-PE-002_R1/Test_Logic.png
 
 **Defect ref:** DEF-001
 
 **Notes:** The Blocked status deactivated while in the debounce state of input. Make changes in the AOI logic. Also change the tag STS_Blocked to STS_Present, to better represent that a product is present in the sensor.
+
+## Run 2
+| Field | Value |
+|---|---|
+| Date / Tester | 11/12/2026 / Murilo Oliveira |
+| Logix Designer / Emulate version | v32 / v32 |
+| Git commit SHA | c8e3ca2e638cb771b19ab27a04313688b8809f91 |
+| AOI revision | v0.1 |
+
+| Step | Actual result | Pass/Fail |
+|---|---|---|
+| 1 | The Present bit only deactivated after the stabilization | PASS |
+
+**Overall result:** PASS
+
+**Evidence:**
+- UT-PE-002_R2/Trend_Debounce_Fall.png
+
+**Notes:** The Fall and Rise bits were changed to only generate a pulse signal (ONS).

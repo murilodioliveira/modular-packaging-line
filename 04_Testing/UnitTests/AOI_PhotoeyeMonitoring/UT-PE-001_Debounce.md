@@ -23,7 +23,7 @@
 | 1 | Toggle bit Begin_Test to 1 | Rise status will activate after 100 ms |
 
 ---
-## Run [N]
+## Run 1
 | Field | Value |
 |---|---|
 | Date / Tester |  |

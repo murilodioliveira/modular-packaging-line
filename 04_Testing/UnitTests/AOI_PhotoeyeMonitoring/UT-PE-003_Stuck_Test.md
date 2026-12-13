@@ -38,5 +38,5 @@
 **Overall result:** PASS
 
 **Evidence:**
-- UT-PE-002_R1/Trend_Fault_Test.png
-- UT-PE-002_R1/Test_Logic.png
+- UT-PE-003_R1/Trend_Fault_Test.png
+- UT-PE-003_R1/Test_Logic.png

@@ -5,7 +5,7 @@
 |---|---|
 | Document ID | FDS-001 |
 | Project | Modular Packaging Line |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Status | Initial Design Baseline |
 | Discipline | Industrial Automation |
 | PLC Development | Studio 5000 Logix Designer v32 |
@@ -115,7 +115,7 @@ The selected controller is the emulation target and represents the intended Rock
 
 The PLC application shall use standard Rockwell programming structures, including:
 
-- Ladder Diagram.
+- Ladder Diagram primarialy, Structured-Text for state/sequence/data-handling routines.
 - User-Defined Data Types (UDTs).
 - Add-On Instructions (AOIs).
 - Structured routines and program organization.
@@ -353,6 +353,14 @@ The physical accumulation and separation method shall be defined during detailed
 
 The detailed batch transfer mechanism, including any required gates, stops, or escapements, shall be established during the mechanical and process design phase.
 
+## 9.7 Startup Sequence
+
+The startup sequence will begin with the last conveyor, then when this conveyor is running the previous conveyor will start.
+
+## 9.8 Shutdown Sequence
+
+The shutdown sequence will be the opposite from the startup sequence. Turning off the first conveyor of the line and subsequentialy the following until the last conveyor.
+
 # 10. SYSTEM STATES
 
 The PLC application shall use a state-based process sequence.
@@ -363,9 +371,6 @@ The PLC application shall use a state-based process sequence.
 | STARTING | Equipment startup sequence active. |
 | READY | System available for automatic operation. |
 | RUNNING | Normal production sequence active. |
-| REJECTING | Product rejection sequence active. |
-| BATCH_COMPLETE | Configured batch quantity reached. |
-| BATCH_TRANSFER | Batch transfer sequence active. |
 | STOPPING | Controlled equipment shutdown active. |
 | FAULTED | System fault detected. |
 | RECOVERY | Fault recovery procedure active. |
@@ -394,23 +399,23 @@ The system shall provide standardized alarm detection and management.
 
 ## 12.1 Proposed Alarms
 
-| Alarm ID | Description |
-|---|---|
-| ALM-001 | Emergency Stop Active |
-| ALM-002 | CV-101 Motor Fault |
-| ALM-003 | CV-102 Motor Fault |
-| ALM-004 | CV-103 Motor Fault |
-| ALM-005 | CY-101 Extension Timeout |
-| ALM-006 | CY-101 Retraction Timeout |
-| ALM-007 | Product Jam Detected |
-| ALM-008 | Inspection Sensor Fault |
-| ALM-009 | Product Rejection Not Confirmed |
-| ALM-010 | Batch Transfer Timeout |
-| ALM-011 | Downstream Equipment Unavailable |
-| ALM-012 | Invalid Batch Quantity |
-| ALM-013 | Product Tracking Inconsistency |
-| ALM-014 | Manual Mode Active |
-| ALM-015 | Inspection Bypass Active |
+| Alarm ID | Description | Severity / Class |
+|---|---|---|
+| ALM-001 | Emergency Stop Active | High / 1000|
+| ALM-002 | CV-101 Motor Fault | Medium / 500|
+| ALM-003 | CV-102 Motor Fault | Medium / 500|
+| ALM-004 | CV-103 Motor Fault | Medium / 500|
+| ALM-005 | CY-101 Extension Timeout | Medium / 500|
+| ALM-006 | CY-101 Retraction Timeout | Medium / 500|
+| ALM-007 | Product Jam Detected | High / 750|
+| ALM-008 | Inspection Sensor Fault | Medium / 500|
+| ALM-009 | Product Rejection Not Confirmed | Medium / 500|
+| ALM-010 | Batch Transfer Timeout | Medium / 500|
+| ALM-011 | Downstream Equipment Unavailable | High / 750|
+| ALM-012 | Invalid Batch Quantity | Low / 200|
+| ALM-013 | Product Tracking Inconsistency | Medium / 500|
+| ALM-014 | Manual Mode Active | Low / 350|
+| ALM-015 | Inspection Bypass Active | Low / 350|
 
 ## 12.2 Alarm Management Requirements
 
@@ -537,26 +542,26 @@ The system shall undergo functional testing within the simulation environment.
 
 | Test ID | Test Description | Expected Result |
 |---|---|---|
-| FAT-001 | PLC initialization | System initializes correctly. |
-| FAT-002 | Automatic mode selection | Automatic mode becomes active when permitted. |
-| FAT-003 | Manual mode selection | Manual mode becomes active. |
-| FAT-004 | Conveyor startup | All required conveyors start correctly. |
-| FAT-005 | Conveyor shutdown | Conveyors stop according to the defined sequence. |
-| FAT-006 | Product detection | Product arrival is registered. |
-| FAT-007 | Accepted product inspection | Product is classified as accepted. |
-| FAT-008 | Rejected product inspection | Product is classified as rejected. |
-| FAT-009 | Product rejection | Rejection mechanism operates correctly. |
-| FAT-010 | Cylinder extension timeout | Alarm is generated when extension feedback is missing. |
-| FAT-011 | Cylinder retraction timeout | Alarm is generated when retraction feedback is missing. |
-| FAT-012 | Accepted product counting | Accepted product counter increments correctly. |
-| FAT-013 | Batch quantity configuration | HMI accepts valid batch quantities. |
-| FAT-014 | Invalid batch quantity | System rejects invalid values. |
-| FAT-015 | Batch completion | Batch completion occurs at the configured quantity. |
-| FAT-016 | Batch transfer | Transfer sequence operates correctly. |
-| FAT-017 | Motor fault | Corresponding alarm and interlock activate. |
-| FAT-018 | Product tracking inconsistency | System detects inconsistent tracking conditions. |
-| FAT-019 | Downstream unavailable | Batch transfer is inhibited. |
-| FAT-020 | Alarm acknowledgment and recovery | Alarm management and recovery operate correctly. |
+| FT-001 | PLC initialization | System initializes correctly. |
+| FT-002 | Automatic mode selection | Automatic mode becomes active when permitted. |
+| FT-003 | Manual mode selection | Manual mode becomes active. |
+| FT-004 | Conveyor startup | All required conveyors start correctly. |
+| FT-005 | Conveyor shutdown | Conveyors stop according to the defined sequence. |
+| FT-006 | Product detection | Product arrival is registered. |
+| FT-007 | Accepted product inspection | Product is classified as accepted. |
+| FT-008 | Rejected product inspection | Product is classified as rejected. |
+| FT-009 | Product rejection | Rejection mechanism operates correctly. |
+| FT-010 | Cylinder extension timeout | Alarm is generated when extension feedback is missing. |
+| FT-011 | Cylinder retraction timeout | Alarm is generated when retraction feedback is missing. |
+| FT-012 | Accepted product counting | Accepted product counter increments correctly. |
+| FT-013 | Batch quantity configuration | HMI accepts valid batch quantities. |
+| FT-014 | Invalid batch quantity | System rejects invalid values. |
+| FT-015 | Batch completion | Batch completion occurs at the configured quantity. |
+| FT-016 | Batch transfer | Transfer sequence operates correctly. |
+| FT-017 | Motor fault | Corresponding alarm and interlock activate. |
+| FT-018 | Product tracking inconsistency | System detects inconsistent tracking conditions. |
+| FT-019 | Downstream unavailable | Batch transfer is inhibited. |
+| FT-020 | Alarm acknowledgment and recovery | Alarm management and recovery operate correctly. |
 
 Additional tests may be added during detailed design and PLC development.
 
@@ -572,7 +577,7 @@ The project shall include the following engineering deliverables:
 | HWA-001 | Hardware and Software Architecture | System architecture and software environment. |
 | SFD-001 | Software Functional Description | Detailed PLC functional behavior. |
 | STD-001 | Software Technical Design | PLC structure, tags, UDTs, AOIs, and routines. |
-| ALM-001 | Alarm List | Alarm definitions and priorities. |
+| ALL-001 | Alarm List | Alarm definitions and priorities. |
 | FAT-001 | Factory Acceptance Test | Functional test procedures. |
 | TST-001 | Test Report | Recorded test results and evidence. |
 | OMM-001 | Operation and Maintenance Manual | Operating procedures and troubleshooting guidance. |

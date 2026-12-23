@@ -6,7 +6,7 @@ Factory I/O Simulation**
 [![Platform](https://img.shields.io/badge/Platform-Rockwell%20Automation-red)]()
 [![PLC Software](https://img.shields.io/badge/Studio%205000-v32-blue)]()
 [![Simulation](https://img.shields.io/badge/Simulation-Factory%20I%2FO-orange)]()
-[![Documentation](https://img.shields.io/badge/Design%20Baseline-FDS%20Rev.%201.0-green)]()
+[![Documentation](https://img.shields.io/badge/Design%20Baseline-FDS%20Rev.%201.2-green)]()
 
 ## Project Overview
 
@@ -26,7 +26,9 @@ architecture, equipment control, product tracking, HMI development,
 alarm management, simulation, and Factory Acceptance Testing (FAT).
 
 The Functional Design Specification (FDS-001) is the approved initial
-design baseline for this project, Revision 1.1.
+design baseline for this project, Revision 1.2.
+
+**Scope/Status:** AOIs programming in progress (AOI_PhotoeyeMonitoring finished)
 
 ## Project Objectives
 
@@ -85,7 +87,7 @@ mechanism.
 | PE-101 | Product Arrival Sensor | Detects product entry into the process. |
 | PE-103 / PE-104 | Inspection Sensors | Evaluate the defined physical product profile. |
 | PE-105 | Reject Position Sensor | Confirms product position at the rejection station. |
-| PR-106 | Accepted Product Sensor | Detects products entering the accepted-product section. |
+| PE-106 | Accepted Product Sensor | Detects products entering the accepted-product section. |
 | LS-101 / LS-102 | Cylinder Position Sensors | Confirm cylinder retracted and extended positions. |
 
 The complete logical I/O definition will be maintained in the project
@@ -97,7 +99,7 @@ outside the current project scope.
 | Component | Selected Platform |
 |---|---|
 | PLC Development | Studio 5000 Logix Designer v32 |
-| PLC Runtume | Studio 5000 Logix Emulate v32 |
+| PLC Runtime | Studio 5000 Logix Emulate v32 |
 | Emulated Controller | ControlLogix 5570 |
 | Process Simulation | Factory I/O |
 | HMI Platform | FactoryTalk View SE |
@@ -114,7 +116,7 @@ maintainability, and reusability.
 
 The proposed PLC application is organized into functional programs:
 
-| Program | Responsability |
+| Program | Responsibility |
 |---|---|
 | P00_IO_In | Receive the input signals |
 | P01_System | General system status and initialization. |
@@ -127,7 +129,7 @@ The proposed PLC application is organized into functional programs:
 | P08_AlarmManagement | Alarm detection, latching, acknowledgment, and reset. |
 | P09_Diagnostics | Equipment diagnostics and system monitoring. |
 | P97_Harness | Program used for testing (to be Unscheduled before project is finished) |
-| P98_HMI_Interface | Where the HMI commands are received and status are sended |
+| P98_HMI_Interface | Where the HMI commands are received and status are sent |
 | P99_IO_Out | Sends the outputs signals |
 
 ### Reusable Programming Structures
@@ -160,7 +162,7 @@ reuse.
     monitoring.
 -   `AOI_AlarmManagement` --- Standardized alarm handling.
 
-These are design proposals from FDS Revision 1.0. Detailed interfaces,
+These are design proposals from FDS Revision 1.2. Detailed interfaces,
 parameters, and implementation will be defined and verified during PLC
 software development.
 
@@ -286,7 +288,7 @@ The project uses FDS-001 Revision 1.2 as its initial design baseline.
 | UDT and AOI development | Pending |
 | HMI development | Pending |
 | Alarm and diagnostic implementation | Pending |
-|FAT execution and test report | Pending |
+| FAT execution and test report | Pending |
 
 Statuses will be updated as implementation and verification evidence
 become available. Planned design elements are not represented as

@@ -5,7 +5,7 @@
 |---|---|
 | Document ID | FDS-001 |
 | Project | Modular Packaging Line |
-| Revision | 1.1 |
+| Revision | 1.2 |
 | Status | Initial Design Baseline |
 | Discipline | Industrial Automation |
 | PLC Development | Studio 5000 Logix Designer v32 |
@@ -79,8 +79,7 @@ When the configured batch quantity is reached, the system executes the batch tra
 5. Defective products are rejected by CY-101 and transported by CV-103.
 6. Accepted products continue to CV-102.
 7. The PLC increments the accepted product counter.
-8. When the batch quantity is reached, the system executes the batch transfer sequence.
-9. The system confirms batch transfer and prepares for the next batch.
+8. When the batch quantity is reached, the system confirms batch transfer and prepares for the next batch.
 
 The detailed mechanical arrangement, product spacing, accumulation method, and batch separation mechanism will be defined during the Process Flow Diagram and mechanical concept development.
 
@@ -185,7 +184,6 @@ The PLC application shall nevertheless follow industrial programming and documen
 | PE_104 | Inspection Sensor 2 | Measures the second physical profile condition. |
 | PE_105 | Reject Position Sensor | Confirms product position at rejection station. |
 | PE_106 | Accepted Product Sensor | Detects product entering the accepted product section. |
-| PE_107 | Batch Transfer Sensor | Confirms product or batch transfer. |
 | LS_101 | Cylinder Retracted Sensor | Confirms cylinder retracted position. |
 | LS_102 | Cylinder Extended Sensor | Confirms cylinder extended position. |
 | DI_010 | CV-101 Motor Feedback | Simulated motor running feedback. |
@@ -217,7 +215,7 @@ The PLC application shall use a modular program structure.
 
 | Program | Description |
 |---|---|
-| P00_Main | Main task execution and program organization. |
+| P00_IO_In | Receive the input signals |
 | P01_System | General system status and initialization. |
 | P02_ModeControl | Automatic, Manual, and Maintenance mode management. |
 | P03_Conveyors | Conveyor commands, feedback, and fault monitoring. |
@@ -227,6 +225,9 @@ The PLC application shall use a modular program structure.
 | P07_BatchControl | Product counting, accumulation, and batch transfer. |
 | P08_AlarmManagement | Alarm detection, latching, acknowledgment, and reset. |
 | P09_Diagnostics | Equipment diagnostics and system monitoring. |
+| P97_Harness | Program used for testing (to be Unscheduled before project is finished) |
+| P98_HMI_Interface | Where the HMI commands are received and status are sended |
+| P99_IO_Out | Sends the outputs signals |
 
 ## 7.2 Proposed User-Defined Data Types
 
@@ -346,12 +347,10 @@ The physical accumulation and separation method shall be defined during detailed
 
 1. PLC confirms batch completion.
 2. System verifies downstream availability.
-3. Batch transfer mechanism is activated.
-4. PE-107 confirms transfer.
-5. Batch counter is reset after successful transfer.
-6. System returns to READY for the next batch.
+3. Batch counter is reset after successful transfer.
+4. System returns to READY for the next batch.
 
-The detailed batch transfer mechanism, including any required gates, stops, or escapements, shall be established during the mechanical and process design phase.
+The batch transfer information, is going to be simulated was another part of the line sends a signal to inform that the pallet is finished and is ready to receive another batch.
 
 ## 9.7 Startup Sequence
 
